@@ -15,10 +15,12 @@ def main():
 
     while True: 
         success, img = cap.read()
-        img = pose_detector.findPose(img, draw = False)
+        #show keypoints
+        img = pose_detector.findPose(img, draw = True)
 
-        lmList = pose_detector.findPosition(img,draw=False)
-        emote = pose_detector.emote_detect(img) 
+        lmList = pose_detector.findPosition(img)
+        #show box
+        emote = pose_detector.emote_detect(img, draw = True) 
         
         if emote != prev_emote:
             pose_detector.handle_emote_output(img)
